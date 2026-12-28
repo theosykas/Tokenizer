@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<!-- saved from url=(0040)https://www.42evalhub.com/spec/tokenizer -->
+<html lang="fr" class="dark translated-ltr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>42 EvalHub</title>
+  <script>
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme === "light" || theme === "dark")
+        document.documentElement.className = theme;
+    } catch { }
+  </script>
+  <link rel="stylesheet" href="./tokenizer_subject_eval_files/styles.css">
+  <link rel="icon" type="image/png" href="https://www.42evalhub.com/assets/favicon.png">
+  <script defer="" src="./tokenizer_subject_eval_files/script.js" data-website-id="75594f04-23ae-41a0-b89c-d98db62e2f47"></script>
+<link type="text/css" rel="stylesheet" charset="UTF-8" href="./tokenizer_subject_eval_files/m=el_main_css"></head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="https://www.42evalhub.com/" data-route="" class="nav-logo"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">42 EvalHub</font></font></a>
+        <ul class="nav-menu">
+          <li><a href="https://www.42evalhub.com/home" data-route="" class="nav-link"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Maison</font></font></a></li>
+          <li><a href="https://www.42evalhub.com/common-core" data-route="" class="nav-link"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Socle commun</font></font></a></li>
+          <li><a href="https://www.42evalhub.com/specs" data-route="" class="nav-link"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Spécifications</font></font></a></li>
+        </ul>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Changer de thème" title="Changer de thème">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+          </svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+  <main id="content" class="content"><header class="detail-header"><a class="back-link" href="https://www.42evalhub.com/specs" data-route=""><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">← Retour</font></font></a><h1 class="detail-title"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Tokeniseur</font></font></h1></header><div class="eval-content"><details class="p-0 scale-introduction dancer from-down"><summary class="collapsible-summary"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Introduction</font></font></summary><div class="collapsible-body">
+  
+  <p><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">
+    - Restez poli, courtois, respectueux et constructif </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">tout au long du processus d'évaluation. Le bien-être de la communauté </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">en dépend. </font></font><br><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">- Mettez-vous à la place de la personne (ou du groupe) évaluée face aux éventuels </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">dysfonctionnements du travail. Prenez le temps d'en discuter </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">et d'en débattre. </font></font><br><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">- N'oubliez pas que vos </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">pairs peuvent avoir une interprétation différente des consignes du projet et </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">de ses fonctionnalités. Gardez toujours l'esprit ouvert et évaluez- </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">le/la avec la plus grande honnêteté possible. Cette pédagogie n'est valable que </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">si l'évaluation par les pairs est menée avec sérieux.</font></font><br>
+  </p>
+</div></details>
+<details class="p-0 scale-guidelines dancer from-down"><summary class="collapsible-summary"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Lignes directrices</font></font></summary><div class="collapsible-body">
+  
+  <p><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">
+    - Évaluez uniquement les travaux présents dans </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">le dépôt Git de l'étudiant ou du groupe. </font></font><br><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">- Vérifiez que le dépôt Git appartient bien à l'étudiant </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">ou au groupe. Assurez-vous que le travail concerne le projet concerné </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">et que la commande « git clone » est utilisée dans un dossier vide. </font></font><br><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">- Vérifiez attentivement qu'aucun alias malveillant n'a été utilisé pour vous induire en erreur </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">et vous amener à évaluer autre chose que le contenu du </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">dépôt officiel. </font></font><br><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">- Afin d'éviter toute surprise, assurez-vous que l'évaluateur </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">et l'évalué ont bien examiné les scripts susceptibles d'être utilisés </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">pour faciliter l'évaluation. </font></font><br><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">- Si l'évaluateur n'a pas </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">encore terminé le projet en question, il est impératif qu'il prenne connaissance de l' </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">intégralité du sujet avant la soutenance. </font></font><br><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">- Utilisez les indicateurs disponibles sur cette échelle pour signaler un dépôt vide, un </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">programme non fonctionnel, une erreur de norme, une fraude, etc. Dans ces cas, </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">l'évaluation est annulée et la note finale est de 0 (ou -42 en cas de </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">fraude). Cependant, hormis la tricherie, vous êtes </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">encouragés à poursuivre la discussion de votre travail (même inachevé </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">) afin d'identifier les problèmes ayant pu causer </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">cet échec et d'éviter de reproduire la même erreur. </font></font><br><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">- N'oubliez pas que, durant la soutenance, aucune erreur de segmentation (segfault), </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">ni aucun autre arrêt inattendu, prématuré ou incontrôlé </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">du programme ne sera toléré, sous peine d'une note finale de 0. Utilisez l' </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">indicateur approprié. </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Vous ne devriez jamais avoir à modifier de fichier, à l'exception du fichier de configuration s'il existe. </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Si vous souhaitez modifier un fichier, prenez le temps d'en expliquer les raisons à l'
+     </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">étudiant évalué et assurez-vous que vous êtes tous deux d'accord. </font></font><br><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">- Vous devez également vérifier l'absence de fuites de mémoire. Toute mémoire allouée sur le tas doit </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">être correctement libérée avant la fin de l'exécution. </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Vous pouvez utiliser les outils disponibles sur votre ordinateur, tels que </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">leaks, valgrind ou e_fence. En cas de fuite de mémoire, cochez l'indicateur approprié.</font></font><br>
+  </p>
+</div></details>
+<hr>
+<div class="dancer from-down">
+  <h3 class="font-weight-bold mb-1"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Pièces jointes</font></font></h3>
+  <div class="project-attachments-list">
+  </div>
+  <div class="project-attachments-list">
+    <div class="project-attachment-item">
+      <h4 class="attachment-name">
+        <span class="icon-file"></span>
+        <a target="_blank" href="https://cdn.intra.42.fr/pdf/pdf/166285/en.subject.pdf"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">sujet.pdf</font></font></a>
+      </h4>
+    </div>
+  </div>
+</div>
+
+<form class="simple_form form-horizontal">
+  <div class="scale-section-answers col-sm-12 scale-div">
+    <section class="scale-section-item dancer from-down">
+      <div class="section-header">
+        <h3 class="font-weight-bold mb-1"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Préliminaires</font></font></h3>
+        <p class="font-italic"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">En cas de suspicion de tricherie, l'évaluation s'arrête ici. Utilisez l'option «&nbsp;Tricherie&nbsp;» pour la signaler. Prenez cette décision avec calme et discernement, et veuillez utiliser ce bouton avec précaution.</font></font></p>
+      </div>
+      <h4 class="scale-question-name"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Tests préliminaires</font></font></h4>
+      <p class="scale-section-guidelines">
+      </p>
+      <ul>
+        <li><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Le dépôt contient&nbsp;:
+          </font></font><ul>
+            <li><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Vérifiez que le nom du jeton contient 42.</font></font></li>
+            <li><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Un fichier README.md à la racine.</font></font></li>
+            <li><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Un dossier non vide nommé « code ».</font></font></li>
+            <li><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Un dossier non vide nommé « documentation ».</font></font></li>
+            <li><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Un dernier dossier non vide utilisé pour la partie déploiement.</font></font></li>
+            <li><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Aucune vidéo ne doit être disponible sur le dépôt. Un seul lien est autorisé.</font></font></li>
+            <li><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Si aucun travail n'a été soumis (ou si les fichiers, le répertoire ou les noms de fichiers sont incorrects), la note est de 0 et le processus d'évaluation prend fin.</font></font></li>
+          </ul>
+        </li>
+      </ul>
+      <div class="answers answers-yesno"><label class="answer answer-yes"><input type="radio" name="answer-group-0" class="answer-input"><span class="answer-label"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Oui</font></font></span></label><label class="answer answer-no"><input type="radio" name="answer-group-0" class="answer-input"><span class="answer-label"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Non</font></font></span></label></div>
+    </section>
+    <section class="scale-section-item dancer from-down">
+      <div class="section-header">
+        <hr>
+        <h3 class="font-weight-bold mb-1"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Partie obligatoire</font></font></h3>
+        <p class="font-italic"></p>
+      </div>
+      <h4 class="scale-question-name"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Lisez-moi.md</font></font></h4>
+      <p class="scale-section-guidelines">
+      </p>
+      <p><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Examinez le contenu du fichier readme.md.</font></font></p>
+      <ul>
+        <li><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">C’est le moment d’aborder les différentes plateformes utilisables et la personne évaluée doit donc clairement indiquer les raisons de son choix dans ce document.</font></font></li>
+        <li><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Le choix de la langue utilisée est indiqué.</font></font></li>
+        <li><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Une brève description pour aider à comprendre le contenu du dépôt n'est pas obligatoire, mais fortement recommandée.</font></font></li>
+      </ul>
+      <div class="answers answers-yesno"><label class="answer answer-yes"><input type="radio" name="answer-group-1" class="answer-input"><span class="answer-label"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Oui</font></font></span></label><label class="answer answer-no"><input type="radio" name="answer-group-1" class="answer-input"><span class="answer-label"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Non</font></font></span></label></div>
+      <h4 class="scale-question-name"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Documentation</font></font></h4>
+      <p class="scale-section-guidelines">
+      </p>
+      <p><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Examinez le contenu du dossier de documentation.</font></font></p>
+      <ul>
+        <li>
+          <p><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Cette documentation devrait vous permettre de comprendre le fonctionnement du projet </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">
+            . Vous devriez également comprendre les actions </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">
+            possibles avec le jeton créé, ainsi que la procédure de déploiement de ce </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">
+            jeton si nécessaire.</font></font></p>
+        </li>
+        <li>
+          <p><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Une vidéo de démonstration peut être réalisée pour expliquer le fonctionnement de ce jeton.</font></font></p>
+        </li>
+      </ul>
+      <div class="answers answers-yesno"><label class="answer answer-yes"><input type="radio" name="answer-group-2" class="answer-input"><span class="answer-label"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Oui</font></font></span></label><label class="answer answer-no"><input type="radio" name="answer-group-2" class="answer-input"><span class="answer-label"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Non</font></font></span></label></div>
+      <h4 class="scale-question-name"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">revue de code</font></font></h4>
+      <p class="scale-section-guidelines">
+      </p>
+      <p><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Examinez le contenu du dossier de code.</font></font></p>
+      <ul>
+        <li><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Vous devez trouver d'autres fichiers pour créer un jeton. Il est essentiel de bien comprendre la logique du code grâce aux commentaires, ainsi que le choix des noms de variables et de fonctions.</font></font></li>
+        <li><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">C'est l'occasion d'échanger sur le fonctionnement du jeton. Nous sommes conscients que l'évaluateur ne comprendra pas forcément le langage utilisé, mais c'est le moment idéal pour essayer de le comprendre avec son aide&nbsp;!</font></font></li>
+        <li><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Vous devez évaluer la qualité du code ainsi que les explications de la personne évaluée.</font></font></li>
+        <li><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Demandez des explications sur la sécurité de ce jeton. L'évaluateur devrait pouvoir expliquer le fonctionnement de la propriété et les privilèges associés.</font></font></li>
+        <li><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Veillez à bien rechercher les fonctions indiquées dans la documentation.</font></font></li>
+      </ul>
+      <div class="answers answers-yesno"><label class="answer answer-yes"><input type="radio" name="answer-group-3" class="answer-input"><span class="answer-label"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Oui</font></font></span></label><label class="answer answer-no"><input type="radio" name="answer-group-3" class="answer-input"><span class="answer-label"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Non</font></font></span></label></div>
+      <h4 class="scale-question-name"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Examen du déploiement</font></font></h4>
+      <p class="scale-section-guidelines">
+      </p>
+      <p><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Examinez le contenu du dernier dossier.</font></font></p>
+      <ul>
+        <li><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Vous devez trouver des outils permettant le déploiement de ce nouveau jeton. Il est bien entendu interdit d'utiliser une clé API ou un mot de passe en clair dans ce fichier. Si vous rencontrez un mot de passe ou une clé API, vous pouvez utiliser l'indicateur approprié pour interrompre l'évaluation.</font></font></li>
+        <li><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Une explication simple de l'évaluation devrait vous aider à comprendre le fonctionnement de cette partie. La documentation pourra également vous être utile en cas de besoin.</font></font></li>
+        <li><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Avec l'aide de la personne évaluée, vous devez déployer ce jeton.</font></font></li>
+      </ul>
+      <div class="answers answers-yesno"><label class="answer answer-yes"><input type="radio" name="answer-group-4" class="answer-input"><span class="answer-label"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Oui</font></font></span></label><label class="answer answer-no"><input type="radio" name="answer-group-4" class="answer-input"><span class="answer-label"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Non</font></font></span></label></div>
+      <h4 class="scale-question-name"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">explorateur de blockchain</font></font></h4>
+      <p class="scale-section-guidelines">
+      </p>
+      <p><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Avec l'aide de la personne évaluée, vous devez trouver l'adresse permettant d'accéder </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">
+        à l'explorateur utilisé pour configurer le jeton. Vous devriez y trouver l'adresse du contrat intelligent ainsi </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">
+        que le réseau utilisé.</font></font></p>
+      <p><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Un téléscripteur doit être utilisé et directement visible dans l'explorateur.</font></font></p>
+      <p><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Vérifiez que le nom du jeton contient 42.</font></font></p>
+      <p><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">La personne évaluée doit être capable d'expliquer le fonctionnement de l'explorateur ainsi </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">
+        que les actions possibles.</font></font></p>
+      <p><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Avec l'aide de la personne évaluée, vous devez effectuer des actions avec le jeton. </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">
+        L'objectif est de vérifier son bon fonctionnement. </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">
+        Des contrats supplémentaires peuvent être ajoutés si nécessaire. Assurez-vous que le jeton est utilisé conformément </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">
+        à la documentation.</font></font></p>
+      <div class="answers answers-yesno"><label class="answer answer-yes"><input type="radio" name="answer-group-5" class="answer-input"><span class="answer-label"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Oui</font></font></span></label><label class="answer answer-no"><input type="radio" name="answer-group-5" class="answer-input"><span class="answer-label"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Non</font></font></span></label></div>
+    </section>
+    <section class="scale-section-item dancer from-down">
+      <div class="section-header">
+        <hr>
+        <h3 class="font-weight-bold mb-1"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Prime</font></font></h3>
+        <p class="font-italic"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">N'accordez d'importance à la partie bonus que si la partie obligatoire a été entièrement et parfaitement réalisée, et si le système de gestion des erreurs prend en charge les utilisations inattendues ou incorrectes. Si tous les points obligatoires n'ont pas été validés lors de la soutenance, les points bonus ne seront pas pris en compte.
+        </font></font></p>
+      </div>
+      <h4 class="scale-question-name"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">MultiSig</font></font></h4>
+      <p class="scale-section-guidelines">
+      </p>
+      <p><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Un système de signature multiple est-il disponible dans le code et sur le jeton </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">
+        visible par l'explorateur&nbsp;?</font></font></p>
+      <p><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Vous devriez trouver dans la documentation une section expliquant son fonctionnement.</font></font></p>
+      <p><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Une brève explication de ce système est ensuite demandée à la personne </font></font><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">
+        évaluée.</font></font></p>
+      <div class="answers answers-yesno"><label class="answer answer-yes"><input type="radio" name="answer-group-6" class="answer-input"><span class="answer-label"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Oui</font></font></span></label><label class="answer answer-no"><input type="radio" name="answer-group-6" class="answer-input"><span class="answer-label"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Non</font></font></span></label></div>
+    </section>
+  </div>
+</form></div><footer class="detail-footer"><a class="contribute-link" href="mailto:contact@42evalhub.com"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Obsolète&nbsp;? Contribuez à sa mise à jour.</font></font></a></footer></main>
+  <script type="module" src="./tokenizer_subject_eval_files/main.js"></script><div id="goog-gt-tt" class="VIpgJd-yAWNEb-L7lbkb skiptranslate" style="display: none; border-radius: 12px; margin: 0 0 0 -23px; padding: 0; font-family: 'Google Sans', Arial, sans-serif;" data-id=""><div id="goog-gt-vt" class="VIpgJd-yAWNEb-hvhgNd"><div class="VIpgJd-yAWNEb-hvhgNd-Ud7fr"><img src="./tokenizer_subject_eval_files/logo_translate_2026_color_1x_web_24dp.png" srcset="https://www.gstatic.com/images/branding/productlogos/translate_2026/v1/web-24dp/logo_translate_2026_color_2x_web_24dp.png 2x" width="24" height="24" alt=""><div class=" VIpgJd-yAWNEb-hvhgNd-IuizWc-i3jM8c " dir="ltr">Texte d'origine</div></div><div class="VIpgJd-yAWNEb-hvhgNd-k77Iif"><div id="goog-gt-original-text" class="VIpgJd-yAWNEb-nVMfcd-fmcmS VIpgJd-yAWNEb-hvhgNd-axAV1"></div></div><div class="VIpgJd-yAWNEb-hvhgNd-N7Eqid ltr"><div class="VIpgJd-yAWNEb-hvhgNd-N7Eqid-B7I4Od ltr" dir="ltr"><div class="VIpgJd-yAWNEb-hvhgNd-UTujCb">Évaluez cette traduction</div><div class="VIpgJd-yAWNEb-hvhgNd-eO9mKe">Votre avis nous aidera à améliorer Google&nbsp;Traduction</div></div><div class="VIpgJd-yAWNEb-hvhgNd-xgov5 ltr"><button id="goog-gt-thumbUpButton" type="button" class="VIpgJd-yAWNEb-hvhgNd-bgm6sf" title="Bonne traduction" aria-label="Bonne traduction" aria-pressed="false"><span id="goog-gt-thumbUpIcon"><svg width="24" height="24" viewBox="0 0 24 24" focusable="false" class="VIpgJd-yAWNEb-hvhgNd-THI6Vb NMm5M"><path d="M21 7h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 0S7.08 6.85 7 7H2v13h16c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73V9c0-1.1-.9-2-2-2zM7 18H4V9h3v9zm14-7l-3 7H9V8l4.34-4.34L12 9h9v2z"></path></svg></span><span id="goog-gt-thumbUpIconFilled"><svg width="24" height="24" viewBox="0 0 24 24" focusable="false" class="VIpgJd-yAWNEb-hvhgNd-THI6Vb NMm5M"><path d="M21 7h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 0S7.08 6.85 7 7v13h11c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73V9c0-1.1-.9-2-2-2zM5 7H1v13h4V7z"></path></svg></span></button><button id="goog-gt-thumbDownButton" type="button" class="VIpgJd-yAWNEb-hvhgNd-bgm6sf" title="Mauvaise traduction" aria-label="Mauvaise traduction" aria-pressed="false"><span id="goog-gt-thumbDownIcon"><svg width="24" height="24" viewBox="0 0 24 24" focusable="false" class="VIpgJd-yAWNEb-hvhgNd-THI6Vb NMm5M"><path d="M3 17h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 24s7.09-6.85 7.17-7h5V4H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2zM17 6h3v9h-3V6zM3 13l3-7h9v10l-4.34 4.34L12 15H3v-2z"></path></svg></span><span id="goog-gt-thumbDownIconFilled"><svg width="24" height="24" viewBox="0 0 24 24" focusable="false" class="VIpgJd-yAWNEb-hvhgNd-THI6Vb NMm5M"><path d="M3 17h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 24s7.09-6.85 7.17-7V4H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2zm16 0h4V4h-4v13z"></path></svg></span></button></div></div><div id="goog-gt-votingHiddenPane" class="VIpgJd-yAWNEb-hvhgNd-aXYTce"><form id="goog-gt-votingForm" action="https://translate.googleapis.com/translate_voting?client=te_lib" method="post" target="votingFrame" class="VIpgJd-yAWNEb-hvhgNd-aXYTce"><input type="text" name="sl" id="goog-gt-votingInputSrcLang"><input type="text" name="tl" id="goog-gt-votingInputTrgLang"><input type="text" name="query" id="goog-gt-votingInputSrcText"><input type="text" name="gtrans" id="goog-gt-votingInputTrgText"><input type="text" name="vote" id="goog-gt-votingInputVote"></form><iframe name="votingFrame" frameborder="0" src="./tokenizer_subject_eval_files/saved_resource.html"></iframe></div></div></div>
+
+</body></html>
