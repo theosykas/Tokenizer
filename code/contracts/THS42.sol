@@ -38,6 +38,8 @@ contract THS42 is ERC20, Ownable {
 		_mint(to, amount);
 	}
 
+	// Buy: send 10 ETH, retrive 10 tokens 
+	
 	/// @notice Buy THS42: 1 wei sent creates 1 base unit of THS42
 	/// @dev Deliberately not onlyOwner: any buyer can call this function.
 	///      The ETH received stays in the contract and backs future sales.
@@ -46,6 +48,8 @@ contract THS42 is ERC20, Ownable {
 		require(totalSupply() + msg.value <= MAX_SUPPLY, "Max supply exceeded");
 		_mint(msg.sender, msg.value);
 	}
+
+	// Sell: 10 tokens, retrive 10 ETH
 
 	/// @notice Sell THS42: tokens are burned and ETH is sent back (1 base unit = 1 wei)
 	/// @dev Deliberately not onlyOwner: any token holder can sell their own tokens.
@@ -57,10 +61,10 @@ contract THS42 is ERC20, Ownable {
 		require(balanceOf(msg.sender) >= amount, "Solde insufisant");
 		require(address(this).balance >= amount, "Reserve d'ETH insuffisante");
 
-		// Effects: burn before the external call, so a reentrant call sees the debited balance
+		// Destroy the seller's tokens
 		_burn(msg.sender, amount);
 
-		// Interactions: `call` rather than `transfer`, which would cap gas at 2300 (EIP-1884)
+		// Send the ETH to the seller
 		(bool success, ) = payable(msg.sender).call{value: amount}("");
 		require(success, "Echec du transfert d'ETH");
 	}
