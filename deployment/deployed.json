@@ -2,6 +2,10 @@
   "network": "sepolia",
   "chainId": 11155111,
   "contract": "THS42",
-  "address": "0x4a2F8fe7543b8447CE7BF9ec7354E8D82862CCE5",
-  "deployer": "0x4e390283bb2Eb8Cb74E48A5E77D412b69a39c8A4"
+  "address": "0xC8D8FC309Bd593dbB7c23c76594Cb56d02e5A615",
+  "deployer": "0x4e390283bb2Eb8Cb74E48A5E77D412b69a39c8A4",
+  "constructorArgs": [
+    "0x4e390283bb2Eb8Cb74E48A5E77D412b69a39c8A4",
+    "1000"
+  ]
 }

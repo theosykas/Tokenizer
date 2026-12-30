@@ -1,111 +1,67 @@
-# Whitepaper — THS42 (`SKS`)
+# Whitepaper: THS42 (`SKS`)
 
-## 1. Summary
+## What the token represents
 
-**THS42** is an ERC-20 token deployed on the Ethereum **Sepolia** test network. It was built for the 42 *Tokenizer* project, whose goal is to create a digital asset that complies with a public blockchain standard and to demonstrate how it works.
+THS42 is an ERC-20 **demonstration token** built for the 42 *Tokenizer* project. It lives on the Ethereum **Sepolia** test network and has no monetary value.
 
-THS42 is a **demonstration utility token**. It represents no real-world asset, grants no financial rights and carries no monetary value: it lives on a test network whose ETH is obtained for free.
-
-## 2. What the token represents
-
-THS42 represents a **unit of value redeemable against an ETH reserve held by the contract itself**.
-
-The contract behaves like a vending machine:
-
-- anyone can **issue** THS42 by depositing ETH;
-- any holder can **redeem** their ETH by destroying THS42.
-
-This deliberately minimal mechanism is enough to demonstrate the three fundamental token operations: creation (`mint`), transfer (`transfer`) and destruction (`burn`).
-
-## 3. Characteristics
+It represents a unit redeemable against an ETH reserve held by the contract. The contract works like a vending machine: anyone can deposit ETH to create tokens, and any holder can burn tokens to get ETH back, as long as the reserve is sufficient.
 
 | Parameter | Value |
 | --- | --- |
-| Name | THS42 |
-| Ticker | `SKS` |
+| Name / ticker | THS42 / `SKS` |
 | Standard | ERC-20 (OpenZeppelin v5) |
-| Decimals | 18 |
-| Initial supply | 1,000 THS42 |
-| Maximum supply | 10,000,000 THS42 |
 | Network | Ethereum Sepolia (chain ID `11155111`) |
-| Address | `0x4a2F8fe7543b8447CE7BF9ec7354E8D82862CCE5` |
+| Decimals | 18 |
+| Initial supply | 1,000 THS42, minted to the owner |
+| Maximum supply | 10,000,000 THS42 |
+| Rate | 1 wei = 1 base unit (1 ETH = 1 THS42) |
 
-The name contains **42**, as required by the subject.
+## Tokenomics
 
-## 4. Tokenomics
+### Immutable cap
 
-### 4.1 An immutable cap
+`MAX_SUPPLY` is a `constant` baked into the bytecode. The constructor, `mint` and `buyTokens` all check it before creating tokens, so nobody can exceed it, not even the owner.
 
-`MAX_SUPPLY` is 10,000,000 THS42 and is declared `constant` in Solidity: its value is baked into the bytecode at compile time. **No function can change it or mint past it**, not even for the owner. Every issuance path (`mint`, `buyTokens`, the constructor) checks the cap before creating a single token.
+### Fixed rate
 
-This is the core guarantee offered to holders: dilution is bounded, and that bound is publicly verifiable on the explorer.
+The rate is deliberately trivial: the project demonstrates an issuance and redemption mechanism, not a valuation.
 
-### 4.2 Initial distribution
+### Reserve and accepted limit
 
-At deployment, 1,000 THS42 are minted to the owner. This initial supply is used for demonstrations (transfers, access-control checks). It is **not backed by ETH** — see section 4.4.
+ETH sent through `buyTokens` forms the reserve that pays for sales. The initial supply and tokens created by `mint` are **not backed by ETH**, yet can be sold like any other.
 
-### 4.3 The exchange rate
+The owner can therefore empty the reserve. For example, if a buyer deposits 0.001 ETH and the owner then sells 0.001 THS42 from the initial supply, the buyer's own sale reverts until new ETH comes in. **Buyers must trust the owner.** This is acceptable here only because the ETH is worthless test ETH.
 
-The contract applies a fixed and deliberately trivial rate:
+## Security
 
-```
-1 wei sent        →  1 base unit of THS42 created
-1 base unit burned →  1 wei returned
-```
+### Rights and privileges
 
-In readable units: **1 ETH ↔ 1 THS42**.
+| Function | Access | Checks |
+| --- | --- | --- |
+| `transfer`, `approve`, `transferFrom` | anyone | Balance and allowance (OpenZeppelin) |
+| `buyTokens` | anyone | Amount > 0, `MAX_SUPPLY` |
+| `sellTokens` | any holder | Amount > 0, balance, reserve |
+| `mint` | **owner only** | `onlyOwner`, `MAX_SUPPLY` |
+| `transferOwnership`, `renounceOwnership` | **owner only** | `onlyOwner` |
 
-This rate is not a valuation. The project demonstrates an issuance and redemption *mechanism*, not an economic model. An arbitrary price (or a price oracle) would have added complexity without demonstrating anything further about the ERC-20 standard.
+The owner **cannot** exceed the cap, move another holder's tokens without an allowance, burn them, or freeze or pause anything. There is no withdrawal function, but the owner can drain the reserve as described above.
 
-### 4.4 The reserve and its accepted limit
+The main ownership rules are covered by the *ownership and privileges* block in `code/tests/THS42.ts`.
 
-ETH sent through `buyTokens()` stays in the contract and forms the **reserve** that backs redemptions. `sellTokens()` only executes if the reserve is sufficient:
+### Protections
 
-```solidity
-require(address(this).balance >= amount, "Reserve d'ETH insuffisante");
-```
+- **Overflow**: Solidity 0.8 reverts automatically.
+- **Reentrancy**: `sellTokens` follows Checks-Effects-Interactions. Tokens are burned before the ETH is sent, so a reentrant call sees the balance already debited.
+- **Sending ETH**: `call` is used instead of `transfer`, which is limited to 2300 gas, and its result is checked.
+- **Keys**: the private key stays in `.env`, which is ignored by git.
 
-Two sources of tokens are **not** backed by ETH: the initial supply, and tokens created through `mint()`. Those tokens are transferable, but cannot be sold back to the contract while the reserve does not cover them — the transaction then reverts cleanly, without ever draining other holders' reserve.
+### Known limits and hardening
 
-This is an **accepted and documented limit**, not a bug: it follows from the choice to keep an owner-restricted `mint` function. The contract protects the invariant that matters — *the reserve can never be over-drawn* — rather than claiming full backing. See [security.md](security.md).
-
-## 5. Token lifecycle
-
-```
-                  buyTokens()  (N wei)
-   User ─────────────────────────────────►  Contract
-      ▲                                        │
-      │                                        │ _mint(buyer, N)
-      │          N base units of THS42         │
-      └────────────────────────────────────────┘
-
-                  transfer() / transferFrom()
-   Holder A ◄────────────────────────────►  Holder B
-
-                  sellTokens(N)
-   Holder ───────────────────────────────►  Contract
-      ▲                                        │ _burn(holder, N)
-      │                 N wei                  │
-      └────────────────────────────────────────┘
-```
-
-All of these emit the standard ERC-20 events (`Transfer`, `Approval`), making them traceable on the explorer with no extra tooling. An issuance reads as a `Transfer` from the zero address; a destruction as a `Transfer` to the zero address.
-
-## 6. Governance
-
-A single address is privileged: the **owner**, set at deployment through `Ownable` (OpenZeppelin).
-
-| Owner capability | |
+| Limit | What production would need |
 | --- | --- |
-| Create tokens via `mint` | ✅ within `MAX_SUPPLY` |
-| Transfer or renounce ownership | ✅ |
-| Change `MAX_SUPPLY` | ❌ impossible, the value is `constant` |
-| Move another holder's tokens | ❌ impossible without a prior `approve` |
-| Freeze, block or burn others' tokens | ❌ no such function exists |
-| Withdraw ETH from the reserve | ❌ no withdrawal function exists |
-
-The absence of a withdrawal function is deliberate: ETH deposited by buyers can leave the contract **only through `sellTokens`**, to a holder who destroys their tokens in exchange. The owner cannot siphon the reserve.
-
-## 7. Roadmap
-
-This token is an educational project and is not intended for mainnet. Going to production would require, at a minimum: an external audit, an explicit `ReentrancyGuard` on `sellTokens`, dedicated events for purchases and sales, and moving ownership to a **multisig** (the subject's bonus part).
+| Tokens not backed by ETH | Back every token, for example with a payable `mint` |
+| One private key holds the `mint` privilege | Move ownership to a multisig (the subject's bonus) |
+| Reentrancy protection relies on ordering only | Add `ReentrancyGuard` |
+| No dedicated purchase and sale events | Emit them (`Transfer` already traces both) |
+| No emergency pause | Deliberate: it would be one more owner privilege |
+| No external audit | Audit before any mainnet deployment |

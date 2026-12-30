@@ -14,15 +14,14 @@ This README explains **the choices made and why**. Detailed usage documentation 
 | **Ticker / symbol** | `SKS` |
 | **Standard** | ERC-20 (OpenZeppelin v5) |
 | **Network** | Ethereum **Sepolia** (public testnet, chain ID `11155111`) |
-| **Contract address** | `0x4a2F8fe7543b8447CE7BF9ec7354E8D82862CCE5` |
+| **Contract address** | see [`deployment/deployed.json`](deployment/deployed.json) |
 | **Decimals** | 18 |
 | **Initial supply** | 1,000 THS42 |
 | **Maximum supply** | 10,000,000 THS42 (immutable cap) |
-| **Owner / deployer** | `0x4e390283bb2Eb8Cb74E48A5E77D412b69a39c8A4` |
 
-**Explorer:** https://sepolia.etherscan.io/address/0x4a2F8fe7543b8447CE7BF9ec7354E8D82862CCE5
+**Explorer:** `https://sepolia.etherscan.io/address/0xYOUR_CONTRACT_ADDRESS` (example: use the address from `deployed.json`)
 
-To verify the deployment yourself, see [`documentation/deployment-proof.md`](documentation/deployment-proof.md).
+To verify the deployment yourself, see [Proving the deployment](documentation/README.md#4-proving-the-deployment).
 
 > No real value is at stake: Sepolia is a test network, and the ETH used comes from a free faucet.
 
@@ -39,9 +38,8 @@ To verify the deployment yourself, see [`documentation/deployment-proof.md`](doc
 ├── deployment/           # everything needed to deploy
 │   ├── scripts/          #   deploy.js, verifyDeployed.js, proveDeployment.js
 │   ├── utils/            #   verify.ts, logger.ts
-│   ├── deployed.json     #   deployment record (address, network, chain ID)
-│   └── HardHat.md        #   Hardhat command cheat sheet
-├── documentation/        # project documentation (whitepaper, usage, security, proof)
+│   └── deployed.json     #   deployment record (address, network, chain ID)
+├── documentation/        # guide (README.md) and whitepaper (whitepaper.md)
 └── hardhat.config.ts     # Hardhat configuration (networks, paths, compiler)
 ```
 
@@ -102,7 +100,7 @@ The subject stresses access rights. The contract draws a clear line between two 
 
 `mint` is the only privileged function, and it stays bounded by `MAX_SUPPLY`. The owner has **no power over other holders' tokens**: they cannot transfer, freeze or burn them. All of this is covered by the test suite.
 
-The full security model is documented in [`documentation/security.md`](documentation/security.md).
+The full security model is documented in the [whitepaper](documentation/whitepaper.md#security).
 
 ---
 
@@ -120,7 +118,7 @@ npx hardhat run deployment/scripts/deploy.js --network sepolia      # deploy + v
 
 > `.env` holds a private key and is **never** committed (it is in `.gitignore`). Use a wallet dedicated to testing, never one holding real funds.
 
-The full procedure is detailed in [`documentation/deployment.md`](documentation/deployment.md).
+The full procedure is detailed in the [guide](documentation/README.md#3-deploying).
 
 ---
 
@@ -128,16 +126,11 @@ The full procedure is detailed in [`documentation/deployment.md`](documentation/
 
 | Document | Contents |
 | --- | --- |
-| [`documentation/README.md`](documentation/README.md) | Index and overview |
-| [`documentation/whitepaper.md`](documentation/whitepaper.md) | What the token represents, tokenomics, lifecycle |
-| [`documentation/usage.md`](documentation/usage.md) | Using the token: MetaMask, buying, selling, transferring |
-| [`documentation/deployment-proof.md`](documentation/deployment-proof.md) | Proving the token is live on the public testnet |
-| [`documentation/deployment.md`](documentation/deployment.md) | Reproducing the deployment and verification |
-| [`documentation/security.md`](documentation/security.md) | Rights, privileges, known limits |
-| [`documentation/erc20.md`](documentation/erc20.md) | Background: ERC-20, Hardhat, Sepolia, MetaMask |
+| [Guide](documentation/README.md) | Using the token, deploying it, proving the deployment |
+| [Whitepaper](documentation/whitepaper.md) | What the token represents, tokenomics, security |
 
 ---
 
 ## A note on revert strings
 
-The `require` messages in the contract are in French. They are part of the **bytecode deployed** at `0x4a2F…CCE5`: changing them would change the bytecode, so the published source would no longer match the deployed contract and Etherscan verification would fail. They are kept as-is deliberately. All comments and documentation are in English.
+The `require` messages in the contract are in French. They are part of the **deployed bytecode**: changing them would change the bytecode, so the published source would no longer match the deployed contract and Etherscan verification would fail. They are kept as-is deliberately. All comments and documentation are in English.

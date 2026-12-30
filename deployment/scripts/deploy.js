@@ -1,6 +1,6 @@
 import { network } from "hardhat";
 import { writeFileSync } from "node:fs";
-import { verify } from "../utils/verify.js";
+// import { verify } from "../utils/verify.js";
 import { logger } from "../utils/logger.js";
 
 const CONTRACT_NAME = "THS42";
@@ -53,5 +53,5 @@ if (isLocalNetwork) {
 } else {
   logger.info(`Waiting for ${CONFIRMATIONS_BEFORE_VERIFY} confirmations before verifying...`);
   await token.deploymentTransaction()?.wait(CONFIRMATIONS_BEFORE_VERIFY);
-  await verify(address, constructorArgs);
+  // await verify(address, constructorArgs);
 }
