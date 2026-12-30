@@ -1,4 +1,4 @@
-# Tokenizer — THS42 (`SKS`)
+*This project has been created as part of the 42 curriculum by thsykas.*
 
 An **ERC-20** token deployed on the **Ethereum Sepolia** public test network, built with Solidity, OpenZeppelin and Hardhat.
 
@@ -39,7 +39,7 @@ To verify the deployment yourself, see [Proving the deployment](documentation/RE
 │   ├── scripts/          #   deploy.js, verifyDeployed.js, proveDeployment.js
 │   ├── utils/            #   verify.ts, logger.ts
 │   └── deployed.json     #   deployment record (address, network, chain ID)
-├── documentation/        # guide (README.md) and whitepaper (whitepaper.md)
+├── documentation/        # guide (README.md)
 └── hardhat.config.ts     # Hardhat configuration (networks, paths, compiler)
 ```
 
@@ -100,7 +100,6 @@ The subject stresses access rights. The contract draws a clear line between two 
 
 `mint` is the only privileged function, and it stays bounded by `MAX_SUPPLY`. The owner has **no power over other holders' tokens**: they cannot transfer, freeze or burn them. All of this is covered by the test suite.
 
-The full security model is documented in the [whitepaper](documentation/whitepaper.md#security).
 
 ---
 
@@ -127,7 +126,6 @@ The full procedure is detailed in the [guide](documentation/README.md#3-deployin
 | Document | Contents |
 | --- | --- |
 | [Guide](documentation/README.md) | Using the token, deploying it, proving the deployment |
-| [Whitepaper](documentation/whitepaper.md) | What the token represents, tokenomics, security |
 
 ---
 

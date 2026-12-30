@@ -1,6 +1,6 @@
 # THS42 (`SKS`): user and deployment guide
 
-How to use, deploy and check the token. What it represents, its economic rules and its security model are in the [whitepaper](whitepaper.md); the design choices are in the [root README](../README.md).
+How to use, deploy and check the token. The design choices are in the [root README](../README.md).
 
 > **Addresses in this documentation are examples.** Replace `0xYOUR_CONTRACT_ADDRESS` with the `address` field of [`deployment/deployed.json`](../deployment/deployed.json), which records the actual deployment.
 
@@ -108,7 +108,7 @@ curl -s -X POST https://ethereum-sepolia-rpc.publicnode.com \
 | --- | --- |
 | `Le montant doit etre positif` | Amount is 0: enter a positive one |
 | `Solde insufisant` | Selling more than you hold |
-| `Reserve d'ETH insuffisante` | The contract holds too little ETH ([why](whitepaper.md#reserve-and-accepted-limit)) |
+| `Reserve d'ETH insuffisante` | The contract holds too little ETH |
 | `Max supply exceeded` | The operation would exceed 10,000,000 THS42 |
 | `OwnableUnauthorizedAccount` | Function reserved for the owner |
 | `insufficient funds for gas` | Not enough test ETH: use the faucet |
